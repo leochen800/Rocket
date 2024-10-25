@@ -40,15 +40,15 @@ function Request(
 
     try {
         $response = $null
-        if ($null -ne $requestContentType -and
-            $null -ne $requestHeaders -and
-            $null -ne $requestBody) {
+        if ($null -eq $requestContentType -and
+            $null -eq $requestHeaders -and
+            $null -eq $requestBody) {
             $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl)
         } elseif (
-            $null -ne $requestHeaders -and
-            $null -ne $requestBody) {
+            $null -eq $requestHeaders -and
+            $null -eq $requestBody) {
             $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl -ContentType $requestContentType)
-        } elseif ($null -ne $requestBody) {
+        } elseif ($null -eq $requestBody) {
             $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl -ContentType $requestContentType -Headers $requestHeaders)
         } else {
             $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl -ContentType $requestContentType -Headers $requestHeaders -Body $requestBody)
