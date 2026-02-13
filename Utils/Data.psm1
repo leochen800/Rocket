@@ -14,7 +14,7 @@ function ReadAllData([string]$filepath) {
     }
 
     $invalid = $false
-    if (-not $data -is [array]) {
+    if (-not ($data -is [array])) {
         $invalid = $true
     }
 
@@ -185,10 +185,10 @@ function SaveTargetData(
         name = $name
         method = $method
         url = $url
-        headers = [hashtable]$headers
+        headers = $headers
         body = @{
             type = $contentType
-            content = [hashtable]$body
+            content = $body
         }
     }
 
@@ -210,11 +210,11 @@ function LoadTargetData([string]$target) {
         $headers = $null
         if ($null -ne $data.headers) {
             $headers = New-Object System.Collections.Generic.Dictionary'[String,String]'
-            $keys = ($data.headers | Get-Member -MemberType NoteProperty | Select-Object -ExpandProperty Name)
-            for ($j=0; $j -lt $keys.Length; $j++) {
-                $key = $keys[$j]
-                $value = $data.headers[$key]
-                $headers.Add($key, $value)
+            # Use PSObject.Properties to reliably read PSCustomObject values.
+            foreach ($prop in $data.headers.PSObject.Properties) {
+                $key = $prop.Name
+                $value = $prop.Value
+                $headers.Add($key, [string]$value)
             }
         }
 
@@ -237,6 +237,8 @@ function LoadTargetData([string]$target) {
             }
         }
 
+        write-host "headers: $headers"
+        write-host "body: $body"
         return @($true, $method, $url, $headers, $contentType, $body)
     }
 

@@ -17,7 +17,7 @@ function DisableSSL() {
 }
 
 function ForceTls12() {
-    [System.Net.ServicePointManager]::SecurityProtocol = "tls12, tls11"
+    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
 }
 
 function Request(
@@ -43,15 +43,15 @@ function Request(
         if ($null -eq $requestContentType -and
             $null -eq $requestHeaders -and
             $null -eq $requestBody) {
-            $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl)
+            $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl -UseBasicParsing)
         } elseif (
             $null -eq $requestHeaders -and
             $null -eq $requestBody) {
-            $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl -ContentType $requestContentType)
+            $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl -ContentType $requestContentType -UseBasicParsing)
         } elseif ($null -eq $requestBody) {
-            $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl -ContentType $requestContentType -Headers $requestHeaders)
+            $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl -ContentType $requestContentType -Headers $requestHeaders -UseBasicParsing)
         } else {
-            $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl -ContentType $requestContentType -Headers $requestHeaders -Body $requestBody)
+            $response = (Invoke-WebRequest -Method $requestMethod -Uri $requestUrl -ContentType $requestContentType -Headers $requestHeaders -Body $requestBody -UseBasicParsing)
         }
 
         $responseStatusCode = $response.StatusCode

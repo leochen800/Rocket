@@ -34,7 +34,7 @@ function WriteRecord(
         $content += "請求身體:`n"
 
         if ($requestBody -is [string]) {
-            $conetnt += "$requestBody`n"
+            $content += "$requestBody`n"
         }
 
         if ($requestBody -is [System.Collections.Generic.Dictionary[[string],[object]]]) {

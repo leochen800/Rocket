@@ -8,6 +8,9 @@
 [System.Windows.Forms.RadioButton]$script:disableSSLRadioButtonEnable = $null
 [System.Windows.Forms.RadioButton]$script:disableSSLRadioButtonDisable = $null
 
+[System.Windows.Forms.RadioButton]$script:forceTls12RadioButtonEnable = $null
+[System.Windows.Forms.RadioButton]$script:forceTls12RadioButtonDisable = $null
+
 [System.Windows.Forms.RadioButton]$script:verifyJsonRadioButtonEnable = $null
 [System.Windows.Forms.RadioButton]$script:verifyJsonRadioButtonDisable = $null
 
@@ -95,14 +98,14 @@ function InitView() {
     $forceTls12RadioButtonEnable = New-Object System.Windows.Forms.RadioButton
     $forceTls12RadioButtonEnable.Text = '啟用'
     $forceTls12RadioButtonEnable.Font = '微軟正黑體,10pt'
-    $forceTls12RadioButtonEnable.Checked = GetDisableSSL
+    $forceTls12RadioButtonEnable.Checked = GetForceTls12
     $forceTls12Layout.Controls.Add($forceTls12RadioButtonEnable, 1, 0)
 
-    $forceTls12ButtonDisable = New-Object System.Windows.Forms.RadioButton
-    $forceTls12ButtonDisable.Text = '禁用'
-    $forceTls12ButtonDisable.Checked = -not (GetDisableSSL)
-    $forceTls12ButtonDisable.Font = '微軟正黑體,10pt'
-    $forceTls12Layout.Controls.Add($forceTls12ButtonDisable, 2, 0)
+    $forceTls12RadioButtonDisable = New-Object System.Windows.Forms.RadioButton
+    $forceTls12RadioButtonDisable.Text = '禁用'
+    $forceTls12RadioButtonDisable.Checked = -not (GetForceTls12)
+    $forceTls12RadioButtonDisable.Font = '微軟正黑體,10pt'
+    $forceTls12Layout.Controls.Add($forceTls12RadioButtonDisable, 2, 0)
 
     $verifyJsonLayout = New-Object System.Windows.Forms.TableLayoutPanel
     $verifyJsonLayout.CellBorderStyle = 'None'
@@ -244,6 +247,8 @@ function InitView() {
     $script:cancelButton = $cancelButton
     $script:disableSSLRadioButtonEnable = $disableSSLRadioButtonEnable
     $script:disableSSLRadioButtonDisable = $disableSSLRadioButtonDisable
+    $script:forceTls12RadioButtonEnable = $forceTls12RadioButtonEnable
+    $script:forceTls12RadioButtonDisable = $forceTls12RadioButtonDisable
     $script:verifyJsonRadioButtonEnable = $verifyJsonRadioButtonEnable
     $script:verifyJsonRadioButtonDisable = $verifyJsonRadioButtonDisable
     $script:verifyXmlRadioButtonEnable = $verifyXmlRadioButtonEnable
@@ -270,6 +275,7 @@ function OnSaveButtonClick(
     [System.EventArgs]$e
 ) {
     SetDisableSSL $script:disableSSLRadioButtonEnable.Checked
+    SetForceTls12 $script:forceTls12RadioButtonEnable.Checked
     SetVerifyJson $script:verifyJsonRadioButtonEnable.Checked
     SetVerifyXml $script:verifyXmlRadioButtonEnable.Checked
     SetAutoSave $script:autoSaveRadioButtonEnable.Checked

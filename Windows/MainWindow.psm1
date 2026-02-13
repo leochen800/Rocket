@@ -609,7 +609,7 @@ function onAddButtonClick(
     }
 
     $body = $null
-    if ($reqMethod -eq 'POST' -or $reqMethod -eq 'PUT') {
+    if ($method -eq 'POST' -or $method -eq 'PUT') {
         $bodyValue = GenerateRequestBody
         $bodySuccess = $bodyValue[0]
         $body = $bodyValue[1]
@@ -1117,7 +1117,7 @@ function GenerateRequestBody () {
         return GenerateRequestOtherBody
     }
 
-    return ($true, $null)
+    return @($true, $null)
 }
 
 function GenerateRequestJsonBody() {
@@ -1135,7 +1135,7 @@ function GenerateRequestJsonBody() {
 
     if ($verifyJson) {
         try {
-            ConvertFrom-Json $body
+            $null = ConvertFrom-Json $body
         } catch {
             [System.Windows.Forms.MessageBox]::Show(
             '請確認請求體 JSON 字串內容格式正確',
@@ -1164,7 +1164,7 @@ function GenerateRequestXmlBody() {
 
     if ($verifyXml) {
         try {
-            [xml]$body
+            $null = [xml]$body
         } catch {
             [System.Windows.Forms.MessageBox]::Show(
             '請確認請求體 XML 字串內容格式正確',
